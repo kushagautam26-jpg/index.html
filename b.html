@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #0f0f0f, #000);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Glow Text */
+.glow {
+  color: #ff4d6d;
+  text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Typing Effect */
+.typing {
+  border-right: 3px solid pink;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 4s steps(30, end) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Sections */
+.section {
+  padding: 60px 20px;
+  max-width: 800px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Button */
+button {
+  padding: 12px 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-size: 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff1e4d;
+  transform: scale(1.1);
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Hidden message */
+.hidden {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+  color: #ffd6dc;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="your-music.mp3" type="audio/mp3">
+</audio>
+
+<!-- FLOATING HEARTS -->
+<div id="hearts"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="glow typing">Happy Birthday, My Love ❤️</h1>
+  <p>Click below… I made something just for you</p>
+  <button onclick="startExperience()">Start 💖</button>
+</section>
+
+<!-- LETTER -->
+<section class="section">
+  <h2 class="glow">A Letter From My Heart 💌</h2>
+  <p>
+    I don’t know how to put this into perfect words…  
+    but today feels special because it’s the day *you* were born.  
+
+    You didn’t just come into this world…  
+    you came into my life and changed everything.  
+
+    Every smile of yours, every little moment,  
+    it all means more to me than I can ever explain.  
+
+    If I could give you anything today…  
+    it would be the ability to see yourself through my eyes.  
+
+    Because then you’d know how truly special you are. 💖
+  </p>
+</section>
+
+<!-- MEMORIES -->
+<section class="section">
+  <h2 class="glow">Our Memories 📸</h2>
+  <p>Every moment with you is my favorite memory…</p>
+  <img src="https://source.unsplash.com/300x300/?couple" style="border-radius:15px;margin:10px;">
+  <img src="https://source.unsplash.com/300x300/?love" style="border-radius:15px;margin:10px;">
+</section>
+
+<!-- SURPRISE -->
+<section class="section">
+  <h2 class="glow">One More Thing… 🎁</h2>
+  <button onclick="showMessage()">Open Surprise</button>
+  <div id="secret" class="hidden">
+    You are my today, my tomorrow, and my forever.  
+    I love you more than words can ever express. ❤️
+  </div>
+</section>
+
+<!-- SCRIPT -->
+<script>
+// Start experience (music)
+function startExperience() {
+  document.getElementById("music").play();
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// Scroll animation
+window.addEventListener("scroll", () => {
+  document.querySelectorAll(".section").forEach(sec => {
+    const pos = sec.getBoundingClientRect().top;
+    if (pos < window.innerHeight - 100) {
+      sec.classList.add("show");
+    }
+  });
+});
+
+// Surprise message
+function showMessage() {
+  document.getElementById("secret").style.display = "block";
+}
+</script>
+
+</body>
+</html>
